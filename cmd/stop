@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Stop the dev server started by cmd/start.
+set -euo pipefail
+
+if docker rm -f rambonette-portfolio 2>/dev/null | grep -q .; then
+  echo "Stopped"
+else
+  echo "Not running"
+fi

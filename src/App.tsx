@@ -99,7 +99,7 @@ const App: React.FC = () => {
       company: "Complife Srl",
       date: "Aug. 2025 – Present",
       description:
-        "Working on a multi-site Laboratory Information Management System (LIMS). First task was stabilizing it in production: fixed the infrastructure and tracked down several memory leaks. Since then I work on new features but mostly on the software lifecycle. Restored and extended the CI/CD pipelines with automated test stages, and integrated AI agents into the pull request workflow for automatic regression checks and requirement compliance, connecting them to Jira and Bitbucket through MCP. Introduced the team to a controllable, observable and sustainable way of working with AI, mapping the repositories with Markdown context files to improve the quality of the agents output. Developed an integration middleware that abstracts the communication between the lab software ecosystem and the ERP (Microsoft Dynamics 365 Business Central). Involved in feature planning and technical refinement: turning PM requirements into task breakdowns with estimates and dependencies.",
+        "Working on a multi-site Laboratory Information Management System (LIMS). First task was stabilizing it in production: fixed the infrastructure and tracked down several memory leaks. Since then I work on new features but mostly on the software lifecycle. Restored and extended the CI/CD pipelines with automated test stages, and integrated AI agents into the pull request workflow for automatic regression checks and requirement compliance, connecting them to Jira and Bitbucket through MCP. Designed and built numerous AI-powered pipelines and automations, covering code review, ticket triage, root cause analysis, bug fixing and data analysis. Introduced the team to a controllable, observable and sustainable way of working with AI, mapping the repositories with Markdown context files to improve the quality of the agents output. Developed an integration middleware that abstracts the communication between the lab software ecosystem and the ERP (Microsoft Dynamics 365 Business Central). Involved in feature planning and technical refinement: turning PM requirements into task breakdowns with estimates and dependencies.",
     },
     {
       title: "Lead Developer",
@@ -139,6 +139,22 @@ const App: React.FC = () => {
   ];
 
   const educationData: EducationItem[] = [
+    {
+      title: "Deploy Multi-Agent Architectures",
+      company: "Google",
+      date: "2026",
+      description:
+        "Google certification on deploying multi-agent architectures. Credential ID 29515605",
+      url: "https://www.skills.google/public_profiles/2e96561c-6baa-4aeb-bd8e-64e57a72cbf8/badges/29515605?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share",
+    },
+    {
+      title: "Engineer AI Agents with Agent Development Kit (ADK)",
+      company: "Google",
+      date: "2026",
+      description:
+        "Google certification on engineering AI agents with the Agent Development Kit (ADK). Credential ID 29422102",
+      url: "https://www.skills.google/public_profiles/2e96561c-6baa-4aeb-bd8e-64e57a72cbf8/badges/29422102",
+    },
     {
       title: "Digital Transformation with Google Cloud",
       company: "Google",
@@ -232,6 +248,20 @@ const App: React.FC = () => {
   };
 
   const contributionsData: Contribution[] = [
+    {
+      project: "Waydroid",
+      url: "https://github.com/waydroid/waydroid-sensors/pull/12",
+      description:
+        "Fixed sensor event timestamps and units in Waydroid, which runs Android on Linux, making compass and orientation work in Android apps on Sailfish OS.",
+      logo: "https://github.com/waydroid.png",
+    },
+    {
+      project: "Sailfish OS",
+      url: "https://github.com/sailfishos-open/waydroid-sensors/pull/2",
+      description:
+        "Brought the Waydroid sensor fixes to the community Sailfish OS package, built and tested on Sailfish OS 5.1.",
+      logo: "https://github.com/sailfishos-open.png",
+    },
     {
       project: "Espruino",
       url: "https://github.com/espruino/BangleApps/pull/4350",
@@ -334,11 +364,11 @@ const App: React.FC = () => {
           <Container className="has-text-centered">
             <Heading size={1}>Ramiro Cordero</Heading>
             <Heading subtitle size={3}>
-              Senior Backend Developer
+              Senior Backend & AI Automation Engineer
             </Heading>
             <p className="is-size-5" style={{ opacity: 0.9 }}>
-              Full Stack Developer specializing in TypeScript, Node.js, and
-              microservices architecture
+              I build reliable backend systems, pipelines and AI agents that
+              help teams ship
             </p>
           </Container>
         </Hero.Body>

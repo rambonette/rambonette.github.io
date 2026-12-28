@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Run `npm run deploy` in Docker: build, then publish to gh-pages (the live site).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+# HostName resolves the "github-rambonette" alias from the host's ~/.ssh/config.
+SSH="ssh -F /dev/null -i /ssh/key -o IdentitiesOnly=yes -o HostName=github.com"
+SSH="$SSH -o HostKeyAlias=github.com -o UserKnownHostsFile=/ssh/known_hosts"
+
+NAME="$(git config user.name)"
+EMAIL="$(git config user.email)"
+
+docker run --rm --init \
+  --user "$(id -u):$(id -g)" -e HOME=/tmp \
+  -v "$PWD:/app" -w /app \
+  -v "$HOME/.ssh/rambonette-github:/ssh/key:ro" \
+  -v "$HOME/.ssh/known_hosts:/ssh/known_hosts:ro" \
+  -e GIT_SSH_COMMAND="$SSH" \
+  -e GIT_AUTHOR_NAME="$NAME" -e GIT_AUTHOR_EMAIL="$EMAIL" \
+  -e GIT_COMMITTER_NAME="$NAME" -e GIT_COMMITTER_EMAIL="$EMAIL" \
+  node:22 sh -c '[ -d node_modules ] || npm ci; exec npm run deploy'

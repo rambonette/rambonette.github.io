@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Run `npm start` in Docker, in the background. Stop it with cmd/stop.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+NAME=rambonette-portfolio
+PORT="${PORT:-3000}"
+
+docker rm -f "$NAME" >/dev/null 2>&1 || true
+
+# -t keeps the dev server from exiting for lack of a terminal.
+docker run -d -t --init --name "$NAME" \
+  --user "$(id -u):$(id -g)" -e HOME=/tmp -e PORT="$PORT" \
+  -v "$PWD:/app" -w /app -p "127.0.0.1:$PORT:$PORT" \
+  node:22 sh -c '[ -d node_modules ] || npm ci; exec npm start' >/dev/null
+
+echo "Starting on http://localhost:$PORT (the first compile takes a moment)"
+echo "Logs: docker logs -f $NAME"
