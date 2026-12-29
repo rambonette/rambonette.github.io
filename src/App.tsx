@@ -17,6 +17,7 @@ import {
   Image,
 } from "react-bulma-components";
 import logo from "./rambonette_logo_full_no_bg.png";
+import profilePhoto from "./profile.jpg";
 import haLogo from "./home-assistant-logomark-with-margins-color-on-light.png";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
@@ -362,7 +363,17 @@ const App: React.FC = () => {
         </Canvas>
         <Hero.Body>
           <Container className="has-text-centered">
-            <Heading size={1}>Ramiro Cordero</Heading>
+            <img
+              className="hero-photo"
+              src={profilePhoto}
+              alt="Ramiro Cordero on a beach at sunset"
+              width={260}
+              height={260}
+            />
+            <Heading size={1}>
+              Ramiro Cordero{" "}
+              <span className="hero-handle">(@rambonette)</span>
+            </Heading>
             <Heading subtitle size={3}>
               Senior Backend & AI Automation Engineer
             </Heading>

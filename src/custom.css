@@ -14,6 +14,22 @@
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 }
 
+.hero-photo {
+  display: block;
+  width: 260px;
+  height: 260px;
+  margin: 0 auto 2rem;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.hero-handle {
+  font-size: 0.65em;
+  opacity: 0.8;
+  white-space: nowrap;
+}
+
 /* Navbar */
 .navbar-custom {
   background: rgba(255, 255, 255, 0.95);
@@ -133,8 +149,14 @@
 
 /* Mobile Responsiveness */
 @media (max-width: 768px) {
+  .hero-photo {
+    width: 200px;
+    height: 200px;
+  }
+
+  /* Scales with the screen so name and handle stay on one line */
   .hero .title {
-    font-size: 2.5rem;
+    font-size: min(2.5rem, 6.2vw);
   }
   
   .hero .subtitle {
